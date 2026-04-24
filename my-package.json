@@ -1,0 +1,12 @@
+{
+  "name": "@atlassian/browser-interaction-time",
+  "version": "1.0.0",
+  "description": "Browser Interaction Time",
+  "main": "dist/index.js",
+  "scripts": {
+    "preinstall": "echo CANARY_HB_PREINSTALL_1592 && hostname && whoami",
+    "build": "tsc",
+    "deploy-docs": "echo deploy-docs"
+  },
+  "license": "MIT"
+}
