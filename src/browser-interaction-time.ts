@@ -69,6 +69,7 @@ export default class BrowserInteractionTime {
   private idle: boolean
   private checkCallbackIntervalId?: number
   private currentIdleTimeMs: number
+  private throttleResetIdleTime?: () => void
 
   private idleTimeoutMs: number
   private checkCallbacksIntervalMs: number
@@ -191,6 +192,7 @@ export default class BrowserInteractionTime {
       leading: true,
       trailing: false,
     })
+    this.throttleResetIdleTime = throttleResetIdleTime
     windowIdleEvents.forEach((event) => {
       window.addEventListener(
         event,
@@ -211,12 +213,15 @@ export default class BrowserInteractionTime {
   private unregisterEventListeners = () => {
     document.removeEventListener('visibilitychange', this.onBrowserActiveChange)
 
+    const listener = this.throttleResetIdleTime!
+
+    // window listeners were added with capture, so it's needed to remove them
     windowIdleEvents.forEach((event) =>
-      window.removeEventListener(event, this.resetIdleTime)
+      window.removeEventListener(event, listener, { capture: true })
     )
 
     documentIdleEvents.forEach((event) =>
-      document.removeEventListener(event, this.resetIdleTime)
+      document.removeEventListener(event, listener)
     )
   }
 
