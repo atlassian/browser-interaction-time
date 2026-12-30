@@ -319,7 +319,7 @@ export default class BrowserInteractionTime {
   }
 
   public getMarks(name: string) {
-    if (this.marks[name].length < 1) {
+    if (!this.marks[name]) {
       return
     }
 
@@ -344,7 +344,7 @@ export default class BrowserInteractionTime {
   }
 
   public getMeasures(name: string) {
-    if (!this.measures[name] && this.measures[name].length < 1) {
+    if (!this.measures[name]) {
       return
     }
 
